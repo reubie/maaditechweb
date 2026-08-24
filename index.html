@@ -51,6 +51,7 @@
 
   --bottombar-h: 0px; /* becomes 74px on phone */
   --sa-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-logo-h: clamp(32px, 2.6vw + 14px, 44px);
 }
 
 /* PROJECTOR — bump scale, don't just stretch */
@@ -131,8 +132,8 @@ p{ color:var(--ivory-dim); font-size:clamp(0.92rem, 1vw, 1.05rem); }
   background:rgba(7,50,43,0.55); border:1px solid var(--glass-border); backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%);
   box-shadow:0 14px 40px -20px rgba(0,0,0,0.6); transition:background var(--dur-fast) ease, border-color var(--dur-fast) ease; }
 .nav-desktop.scrolled{ background:rgba(4,31,26,0.78); border-color:var(--glass-border-strong); }
-.nav-logo{ display:flex; align-items:center; gap:10px; }
-.nav-logo img{ height:22px; width:auto; }
+.nav-logo{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.nav-logo img{ height:var(--nav-logo-h); width:auto; max-width:min(220px, 38vw); object-fit:contain; }
 .nav-links{ display:flex; align-items:center; gap:clamp(14px,1.6vw,28px); }
 .nav-links a{ font-size:.88rem; font-weight:600; color:var(--ivory-dim); position:relative; padding:6px 2px; transition:color var(--dur-fast) ease; }
 .nav-links a:hover{ color:var(--ivory); }
@@ -147,7 +148,8 @@ p{ color:var(--ivory-dim); font-size:clamp(0.92rem, 1vw, 1.05rem); }
   background:rgba(4,31,26,0.7); backdrop-filter:blur(16px) saturate(150%); -webkit-backdrop-filter:blur(16px) saturate(150%);
   border-bottom:1px solid rgba(202,175,128,0.14); transition:background var(--dur-fast) ease, border-color var(--dur-fast) ease; }
 .topbar.scrolled{ background:rgba(4,31,26,0.92); border-color:var(--glass-border-strong); }
-.topbar img{ height:20px; }
+.topbar > a{ display:flex; align-items:center; flex-shrink:0; }
+.topbar img{ height:var(--nav-logo-h); width:auto; max-width:min(200px, 52vw); object-fit:contain; }
 .menu-btn{ width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(243,239,230,0.08); border:1px solid var(--glass-border); }
 .menu-btn span{ position:relative; width:16px; height:1.5px; background:var(--ivory); display:block; }
 .menu-btn span::before, .menu-btn span::after{ content:''; position:absolute; left:0; width:16px; height:1.5px; background:var(--ivory); }
